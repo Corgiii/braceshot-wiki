@@ -81,11 +81,20 @@ a.go{color:var(--ink);text-decoration:none}a.go:hover h3{color:var(--teal)}
 @media(max-width:520px){table{min-width:0;font-size:16px}th,td{padding-right:10px;overflow-wrap:break-word}body{font-size:17px}main h2{font-size:34px}.grid.wide,.grid.two{grid-template-columns:minmax(0,1fr)}.grid{gap:22px 14px}nav{grid-template-columns:minmax(0,1fr)}nav b{padding:0}nav ul{margin-bottom:8px}.hero img{aspect-ratio:3/2}}
 @media(prefers-reduced-motion:reduce){.sw input:after{transition:none}}
 .locale{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:16px}
-.locale select{appearance:none;min-height:44px;width:7.4em;padding:0 28px 0 12px;font:600 16px/1.3 system-ui,sans-serif;color:var(--teal);border:1px solid var(--line);border-radius:6px;background:linear-gradient(45deg,transparent 50%,var(--teal) 50%) right 15px center/6px 6px no-repeat,linear-gradient(135deg,var(--teal) 50%,transparent 50%) right 9px center/6px 6px no-repeat,var(--up)}
-.locale option{color:var(--ink);background:var(--deep)}
-.locale option:disabled{color:var(--soft)}
-.locale select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.locale details{position:relative}
+.locale summary,.locale a{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 11px;font:600 16px/1.3 system-ui,sans-serif;cursor:pointer;text-decoration:none;color:var(--ink)}
+.locale summary{color:var(--teal);border:1px solid var(--line);border-radius:6px;background:var(--up);list-style:none}
+.locale summary::-webkit-details-marker{display:none}
+.locale summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.locale details[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.locale svg{border-radius:2px;box-shadow:0 0 0 1px #ffffff45;flex:none}
+.locale .choices{position:absolute;right:0;top:calc(100% + 5px);background:var(--deep);border:1px solid var(--line);box-shadow:0 6px 18px #0006;padding:4px;border-radius:7px;min-width:164px}
+.locale a[aria-current]{color:var(--teal)}
+.locale a[aria-current]:after{content:"✓";margin-left:auto}
+.locale a:hover,.locale a:focus-visible{background:var(--up)}
+#original svg{margin:0 5px;vertical-align:middle}
 @media(max-width:560px){.bar{column-gap:8px}.locale span{display:none}.bar>a{font-size:clamp(18px,5.5vw,25px)}}
+@media(max-width:350px){.locale summary{gap:6px;padding:0 8px}.bar{padding-inline:10px}}
 main,nav{overflow-wrap:anywhere;hyphens:auto}dl{grid-template-columns:minmax(0,auto) minmax(0,1fr)}
 .notice{padding:10px var(--gap);font-size:16px;color:var(--soft);background:var(--up);overflow-wrap:anywhere}
 .notice a{font-weight:700}
@@ -93,8 +102,8 @@ main,nav{overflow-wrap:anywhere;hyphens:auto}dl{grid-template-columns:minmax(0,a
 <link rel="alternate" hreflang="de" href="de.html">
 </head>
 <body>
-<header class="bar"><a href="#home">Braceshot-Wiki</a><label class="locale"><span>Sprache</span><select aria-label="Sprache des Wikis" id="wiki-language"><option value="en" lang="en">English</option><option value="de" lang="de" selected>Deutsch</option></select></label></header>
-<div class="notice">Diese vorläufige Übersetzung des Wikis wurde maschinell erstellt. Im Spiel können Texte noch auf Englisch erscheinen. <a id="original" href="index.html" hreflang="en">English original</a></div>
+<header class="bar"><a href="#home">Braceshot-Wiki</a><div class="locale"><span>Sprache</span><details id="wiki-language"><summary aria-label="Sprache des Wikis · Deutsch"><svg aria-hidden="true" focusable="false" viewBox="0 0 60 30" width="24" height="14" preserveAspectRatio="none"><path fill="#101010" d="M0 0H60V10H0Z"/><path fill="#dd0000" d="M0 10H60V20H0Z"/><path fill="#ffce00" d="M0 20H60V30H0Z"/></svg>Deutsch</summary><div class="choices"><a lang="en" hreflang="en" href="index.html"><svg aria-hidden="true" focusable="false" viewBox="0 0 60 30" width="24" height="14" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M0 30L60 0" stroke="white" stroke-width="6"/><path d="M0 0L30 15L60 0M0 30L30 15L60 30" fill="none" stroke="#c8102e" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="white" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>English</a><a lang="de" hreflang="de" href="de.html" aria-current="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 60 30" width="24" height="14" preserveAspectRatio="none"><path fill="#101010" d="M0 0H60V10H0Z"/><path fill="#dd0000" d="M0 10H60V20H0Z"/><path fill="#ffce00" d="M0 20H60V30H0Z"/></svg>Deutsch</a></div></details></div></header>
+<div class="notice">Diese vorläufige Übersetzung des Wikis wurde maschinell erstellt. Im Spiel können Texte noch auf Englisch erscheinen. <a id="original" href="index.html" hreflang="en"><svg aria-hidden="true" focusable="false" viewBox="0 0 60 30" width="24" height="14" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M0 30L60 0" stroke="white" stroke-width="6"/><path d="M0 0L30 15L60 0M0 30L30 15L60 30" fill="none" stroke="#c8102e" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="white" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>English original</a></div>
 <div class="cols"><nav aria-label="Seiten" id="nav"></nav><main id="main" tabindex="-1"><p class="soft">Wird geladen …</p></main></div>
 <script>
 "use strict";
@@ -121,14 +130,20 @@ function show(focus) {
 nav.innerHTML = `<b>Erste Schritte</b>${list(LEARN)}<b>Nachschlagen</b>${list(CATALOGUE)}`;
 show(false);
 addEventListener("hashchange", () => show(true));
-// Locale files share the same page anchors. Enable an option only after its file ships.
-const languagePicker = document.getElementById("wiki-language");
-languagePicker.addEventListener("change", () => {
-  const choice = languagePicker.selectedOptions[0];
-  if (!choice || choice.disabled || choice.value === document.documentElement.lang) return;
-  const target = choice.value === "en" ? "index.html" : choice.value + ".html";
-  location.assign(target + location.hash);
+const picker = document.getElementById("wiki-language");
+function syncPicker(){
+  picker.open=false;
+  for(const link of picker.querySelectorAll("a"))link.hash=location.hash;
+}
+syncPicker();
+addEventListener("hashchange",syncPicker);
+addEventListener("pageshow",syncPicker);
+document.addEventListener("click",event=>{
+  if(!picker.contains(event.target)||event.target.closest("a"))picker.open=false;
 });
-addEventListener("pageshow", () => { languagePicker.value = document.documentElement.lang; });
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&picker.open){picker.open=false;picker.querySelector("summary").focus()}
+});
+picker.addEventListener("focusout",event=>{if(event.relatedTarget&&!picker.contains(event.relatedTarget))picker.open=false});
 </script>
 </body></html>
